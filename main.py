@@ -1,4 +1,6 @@
 # 0 = White (you), 1 = Black (AI), 2 = Empty
+from math import inf
+
 board = [2] * 9
 
 
@@ -30,7 +32,7 @@ def check_winner(b):
     return None
 
 
-def minimax(isMaximizing, depth):
+def minimax(isMaximizing, depth, alpha, beta):
     winner = check_winner(board)
     if winner is not None:
         if winner == 0:
@@ -44,20 +46,26 @@ def minimax(isMaximizing, depth):
         for i in range(0, 9):
             if board[i] == 2:
                 board[i] = 1
-                score = minimax(False, depth + 1)
+                score = minimax(False, depth + 1, alpha, beta)
                 board[i] = 2
                 if score > bestScore:
                     bestScore = score
+                    alpha = score
+                if alpha >= beta:
+                    break
         return bestScore
     else:
         bestScore = 1000
         for i in range(0, 9):
             if board[i] == 2:
                 board[i] = 0
-                score = minimax(True, depth + 1)
+                score = minimax(True, depth + 1, alpha, beta)
                 board[i] = 2
                 if score < bestScore:
                     bestScore = score
+                    beta = score
+                if beta <= alpha:
+                    break
         return bestScore
 
 
@@ -67,7 +75,7 @@ def bestMove():
     for i in range(0, 9):
         if board[i] == 2:
             board[i] = 1
-            score = minimax(False, 0)
+            score = minimax(False, 0, -inf, inf)
             board[i] = 2
             if score > bestScore:
                 bestScore = score
