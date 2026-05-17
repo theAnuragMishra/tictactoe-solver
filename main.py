@@ -102,16 +102,6 @@ def main():
     print("You are X (White = 0). Positions are 0-8.\n")
 
     while True:
-        print_board(board)
-
-        # Player move
-        move = player_move()
-        board[move] = 0
-
-        winner = check_winner(board)
-        if winner is not None:
-            break
-
         # AI move
         ai_move = get_ai_move()
         if ai_move == -1:
@@ -120,6 +110,16 @@ def main():
 
         board[ai_move] = 1
         print(f"AI plays at {ai_move}")
+
+        winner = check_winner(board)
+        if winner is not None:
+            break
+
+        print_board(board)
+
+        # Player move
+        move = player_move()
+        board[move] = 0
 
         winner = check_winner(board)
         if winner is not None:
